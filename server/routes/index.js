@@ -1,0 +1,25 @@
+import { Router } from 'express';
+import auth from './auth.routes.js';
+import users from './user.routes.js';
+import classes from './class.routes.js';
+import questions from './question.routes.js';
+import exams from './exam.routes.js';
+import student from './student.routes.js';
+import attempts from './attempt.routes.js';
+import evaluations from './evaluation.routes.js';
+import analytics from './analytics.routes.js';
+import admin from './admin.routes.js';
+
+const router = Router();
+router.get('/health', (_req, res) => res.json({ success: true, status: 'ok', time: new Date() }));
+router.use('/auth', auth);
+router.use('/users', users);
+router.use('/classes', classes);
+router.use('/questions', questions);
+router.use('/exams', exams);
+router.use('/student', student);
+router.use('/attempts', attempts);
+router.use('/evaluations', evaluations);
+router.use('/analytics', analytics);
+router.use('/admin', admin);
+export default router;
